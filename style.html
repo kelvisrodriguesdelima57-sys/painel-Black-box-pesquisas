@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Black Box Search</title>
+        <link rel="stylesheet" href="style.css">
+        </head>
+        <body>
+          <main class="main-container">
+              <h1>🔎 Black Box Search</h1>
+                  <form id="searchForm" class="search-box">
+                        <input type="text" id="searchInput" placeholder="Digite ou fale...">
+
+                              <select id="searchType">
+                                      <option value="normal">Pesquisa Tradicional</option>
+                                              <option value="ai">Busca por IA</option>
+                                                    </select>
+
+                                                          <button type="button" id="voiceBtn" class="round-btn">🎤</button>
+                                                                <button type="submit" class="round-btn">➤</button>
+                                                                    </form>
+                                                                      </main>
+
+                                                                        <script>
+                                                                            const searchForm = document.getElementById("searchForm");
+                                                                                const searchInput = document.getElementById("searchInput");
+                                                                                    const searchType = document.getElementById("searchType");
+                                                                                        const voiceBtn = document.getElementById("voiceBtn");
+
+                                                                                            function pesquisar(query) {
+                                                                                                  const type = searchType.value;
+                                                                                                        if(type === "normal") {
+                                                                                                                const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+                                                                                                                        window.open(url, "_blank");
+                                                                                                                              } else if(type === "ai") {
+                                                                                                                                      const aiUrl = `https://chat.openai.com/?prompt=${encodeURIComponent(query)}`;
+                                                                                                                                              window.open(aiUrl, "_blank");
+                                                                                                                                                    }
+                                                                                                                                                        }
+
+                                                                                                                                                            searchForm.addEventListener("submit", e => {
+                                                                                                                                                                  e.preventDefault();
+                                                                                                                                                                        const query = searchInput.value.trim();
+                                                                                                                                                                              if(query) pesquisar(query);
+                                                                                                                                                                                    searchInput.value = "";
+                                                                                                                                                                                        });
+
+                                                                                                                                                                                            // Pesquisa por voz
+                                                                                                                                                                                                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                                                                                                                                                                                                    if(SpeechRecognition) {
+                                                                                                                                                                                                          const recognition = new SpeechRecognition();
+                                                                                                                                                                                                                recognition.lang = "pt-BR";
+                                                                                                                                                                                                                      recognition.continuous = false;
+
+                                                                                                                                                                                                                            voiceBtn.addEventListener("click", () => {
+                                                                                                                                                                                                                                    recognition.start();
+                                                                                                                                                                                                                                            searchInput.placeholder = "🎙️ Ouvindo...";
+                                                                                                                                                                                                                                                  });
+
+                                                                                                                                                                                                                                                        recognition.onresult = event => {
+                                                                                                                                                                                                                                                                const voiceText = event.results[0][0].transcript;
+                                                                                                                                                                                                                                                                        searchInput.placeholder = "Digite ou fale...";
+                                                                                                                                                                                                                                                                                pesquisar(voiceText);
+                                                                                                                                                                                                                                                                                      };
+
+                                                                                                                                                                                                                                                                                            recognition.onerror = () => searchInput.placeholder = "Erro ao ouvir. Tente novamente.";
+                                                                                                                                                                                                                                                                                                } else {
+                                                                                                                                                                                                                                                                                                      voiceBtn.style.display = "none";
+                                                                                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                                                                                            </script>
+                                                                                                                                                                                                                                                                                                            </body>
+                                                                                                                                                                                                                                                                                                            </html>
